@@ -116,7 +116,7 @@ class Block(nn.Module):
     # transformer bloc: communication followed by computation
     def __init__(self,n_embed, n_head):
         super().__init__()
-        head_size = n_head // n_head
+        head_size = n_embed // n_head   # 128 // 2 = 64
         self.sa_heads = MultiHeadAttention(n_head,head_size)
         self.ffwd  = FeedForward(n_embed)
         self.ln1 = nn.LayerNorm(n_embed)
